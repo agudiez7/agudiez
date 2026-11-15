@@ -101,7 +101,7 @@ if(rot){const ws=['UXer.','Marketer.'];let i=0;const s=$('span',rot);
   setInterval(()=>{s.classList.add('out');setTimeout(()=>{i=(i+1)%ws.length;s.textContent=ws[i];s.style.transition='none';s.style.transform='translateY(100%)';s.offsetHeight;s.style.transition='';s.style.transform='';s.classList.remove('out')},700)},2600)}
 
 /* ---------- marquees (duplicate content) ---------- */
-$$('.tr').forEach(t=>{t.innerHTML+=t.innerHTML});
+$$('.tr').forEach(t=>{const n=t.children.length;t.insertAdjacentHTML('beforeend',t.innerHTML);if(t.closest('.rail.man'))[...t.children].slice(n).forEach(c=>c.dataset.c=1)});
 
 /* ---------- services accordion ---------- */
 const pn=$$('.pn'),mob=matchMedia('(max-width:860px)');
@@ -114,18 +114,31 @@ function act(p){pn.forEach(x=>x.classList.toggle('on',x===p))}
 const det=$('#det');
 if(det&&typeof projectData!=='undefined'){
   const clean=s=>s.replace(/[\u200b\u200d\ufe0f]|\p{Extended_Pictographic}/gu,'').trim();
+  const KEYS=Array.from({length:30},(_,i)=>'p'+(i+1));
+  const bodyOf=p=>KEYS.filter(k=>p[k]).map(k=>/^\d.?\u20e3/u.test(p[k])?`<h3>${p[k]}</h3>`:`<p>${p[k]}</p>`).join('');
+  const imgsOf=p=>`<div class="imgs">${[p.img1,p.img2,p.img3].filter(Boolean).map(s=>`<img src="${s}" alt="${clean(p.title)}" loading="lazy">`).join('')}</div>`;
+  const fab=$('#fab'),vbox=$('#vbox'),vid=$('video',vbox);
   let cur=0;
+  const closeV=()=>{vbox.classList.remove('open');vid.pause();vid.removeAttribute('src');vid.load()};
+  const openV=(src,poster)=>{vid.poster=poster||'';vid.src=src;vbox.classList.add('open');vid.play&&vid.play().catch(()=>{})};
   const open=id=>{
     const i=projectData.findIndex(p=>p.id==id),p=projectData[i];cur=i;
-    const body=['p1','p2','p3','p4','p5','p6','p7','p8','p9'].filter(k=>p[k]).map(k=>/^\d.?\u20e3/u.test(p[k])?`<h3>${p[k]}</h3>`:`<p>${p[k]}</p>`).join('');
     const nxt=projectData[(i+1)%projectData.length];
-    $('.c',det).innerHTML=`<h2>${p.title}</h2>${body}<div class="imgs">${[p.img1,p.img2,p.img3].filter(Boolean).map(s=>`<img src="${s}" alt="${clean(p.title)}" loading="lazy">`).join('')}</div>
+    const sub=(p.merged||[]).map(m=>`<section class="sub"><span class="subk">Dentro de este proyecto</span><h3 class="subh">${m.title}</h3>${bodyOf(m)}${imgsOf(m)}</section>`).join('');
+    $('.c',det).innerHTML=`<h2>${p.title}</h2>${bodyOf(p)}${imgsOf(p)}${sub}
       <div class="nx"><button class="btn" data-close>← Volver</button><button class="btn" data-next="${nxt.id}">Siguiente proyecto →</button></div>`;
+    if(p.links){
+      fab.innerHTML=`<a class="fb1" href="${p.links.web}" target="_blank" rel="noopener"><span>Visitar la web</span><i>↗</i></a>`+
+        (p.links.video?`<button class="fb2" type="button" data-video="${p.links.video}" data-poster="${p.links.poster||''}"><i>▶</i><span>Ver el spot</span></button>`:'');
+      fab.classList.add('show');det.classList.add('hasfab');
+    }else{fab.classList.remove('show');det.classList.remove('hasfab');fab.innerHTML=''}
     det.classList.add('open');det.scrollTop=0;document.body.style.overflow='hidden';
   };
-  const close=()=>{det.classList.remove('open');document.body.style.overflow=''};
+  const close=()=>{closeV();fab.classList.remove('show');det.classList.remove('open');document.body.style.overflow=''};
   $$('.pc').forEach(c=>c.addEventListener('click',()=>open(c.dataset.id)));
   det.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close();const n=e.target.closest('[data-next]');if(n)open(n.dataset.next)});
-  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  fab.addEventListener('click',e=>{const b=e.target.closest('[data-video]');if(b)openV(b.dataset.video,b.dataset.poster)});
+  vbox.addEventListener('click',e=>{if(e.target===vbox||e.target.closest('[data-vclose]'))closeV()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){if(vbox.classList.contains('open'))closeV();else close()}});
 }
 })();
