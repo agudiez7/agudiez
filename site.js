@@ -56,7 +56,7 @@ const par=$$('[data-speed]');
 function onScroll(){
   const h=document.documentElement,y=scrollY;
   bar.style.transform=`scaleX(${y/(h.scrollHeight-innerHeight||1)})`;
-  fills.forEach(el=>{const ws=$$('.w',el);ws.forEach((w,i)=>{const r=w.getBoundingClientRect();w.classList.toggle('on',r.top<innerHeight*.72)})});
+  fills.forEach(el=>{if(el.closest('[data-pin]'))return;const ws=$$('.w',el);ws.forEach((w,i)=>{const r=w.getBoundingClientRect();w.classList.toggle('on',r.top<innerHeight*.72)})});
   par.forEach(e=>{const r=e.getBoundingClientRect();e.style.transform=`translateY(${(r.top-innerHeight/2)*parseFloat(e.dataset.speed)}px)`});
 }
 addEventListener('scroll',onScroll,{passive:true});

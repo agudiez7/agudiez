@@ -1,0 +1,234 @@
+/* AGUDIEZ v5 · capa visual (carga después de site.css). Negro profundo, acento amarillo, cerebros WebGL detrás del contenido. */
+:root{--blue:#0616ff;--ink:#0a0a0a;--g1:#fff;--g2:#fff}
+html{background:#000}
+body{background:transparent}
+html.lenis{scroll-behavior:auto}
+::selection{background:var(--blue);color:#fff}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+html.nogl body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 40% at 70% 30%,rgba(255,170,80,.25),transparent),radial-gradient(35% 35% at 25% 60%,rgba(80,200,255,.2),transparent),radial-gradient(30% 30% at 60% 80%,rgba(180,90,255,.18),transparent)}
+/* legibilidad: todo el texto en blanco con halo oscuro para que el cerebro de fondo no moleste */
+h1,h2,h3,h4,p,li,small,.eyebrow,.dt,.co,.stk,.fg a,.fg b,.fb,.quote,.mail,.chip,.chips2 span,.badges span{color:#fff;text-shadow:0 0 12px rgba(0,0,0,.9),0 0 30px rgba(0,0,0,.8)}
+.btn,.pill a.on,.pc .tag,.fab .fb1{text-shadow:none}
+.pill a:not(.on){color:#fff}
+.pn p{color:#fff}
+
+/* tipografía: la grotesca de Mindcorpus (Helvetica/Arial), titulares muy gruesos y ajustados */
+body,button,input,.fab a,.fab button,.btn{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+body{font-size:18px;line-height:1.4}
+h1,h2,h3,h4,.h-xl,.h-lg{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.04em}
+.eyebrow,.stk,.swipe,.pc .n,.aic .num,.pn .num,.bc h3,.lt span,.cert small,.subk,.stats span,.fg b{font-family:inherit;text-transform:uppercase}
+.h-xl,.h-lg,.ah h1,.ph h1{font-weight:700;letter-spacing:-.05em}
+.eyebrow{font-weight:500;letter-spacing:.2em;color:#fff}
+
+/* cabecera, barra de progreso, botones */
+.hdr .logo,.hdr .soc{mix-blend-mode:normal}
+#bar{height:4px;background:#2b3cff;box-shadow:0 0 6px #2b3cff,0 0 14px var(--blue),0 0 28px var(--blue),0 0 48px rgba(6,22,255,.8)}
+.btn:hover,.soc a:hover,.fsoc a:hover,.fg .fsoc a:hover,.soft div:hover,.soft .f,.cert .st{color:#fff}
+.fab .fb1{color:#fff;box-shadow:0 0 22px rgba(6,22,255,.55)}
+.fab .fb1:hover{box-shadow:0 0 34px rgba(6,22,255,.85)}
+.lv i{background:linear-gradient(90deg,var(--blue),#8791ff);box-shadow:0 0 14px var(--blue)}
+
+.h-lg .blue,h1 .blue,h2 .blue{margin-left:.24em}
+
+/* hero */
+.blob{display:none}
+
+/* secciones claras → oscuras (todo el contenido se conserva) */
+.light{background:transparent;color:#fff}
+.svc-head p{color:#fff}
+.tl,.tl .row{border-color:rgba(255,255,255,.16)}
+.tl .dt{color:#fff}.tl p{color:#fff}
+.tl .row.hl{background:linear-gradient(90deg,rgba(6,22,255,.1),transparent)}
+.mq{border-color:rgba(255,255,255,.12)}
+.mq:not(.mini) span{color:transparent;-webkit-text-stroke:1px #fff}
+.mq:not(.mini) span:nth-child(even){color:#fff;-webkit-text-stroke:0}
+.bc,.aic,.cert{background:rgba(10,10,10,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:12px;border-color:rgba(255,255,255,.14)}
+/* degradado azul suave por detrás de cada tarjeta */
+.bc,.aic,.cert{background:rgba(10,10,10,.72);box-shadow:0 0 56px 2px rgba(6,22,255,.26),0 22px 70px rgba(6,22,255,.16)}
+.pc{position:relative;isolation:isolate}
+.pc:before{content:"";position:absolute;inset:-22px -14px;z-index:-1;pointer-events:none;border-radius:30px;background:radial-gradient(ellipse 80% 70% at 50% 35%,rgba(6,22,255,.34),rgba(6,22,255,0) 70%);filter:blur(16px)}
+.pn{border-radius:10px}
+.pc .im{border-radius:6px;border:1px solid rgba(255,255,255,.12)}
+.pc .im img{scale:1.12}
+
+/* frases fijadas: el scroll escribe el texto */
+.fill .w{opacity:.38}
+.stmt.pin2{padding:0}
+.stmt.pin2 .wrap{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center}
+.stmt.pin2 p+p{margin-top:8vh}
+.stmt.pin2 .wrap{background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(0,0,0,.6),rgba(0,0,0,0) 75%)}
+
+/* pie */
+.ft .big{font-size:clamp(3rem,12.5vw,12rem);letter-spacing:-.05em;white-space:nowrap;max-width:100%}
+.ft{background:linear-gradient(transparent,rgba(0,0,0,.78) 30%);color:#fff;border-radius:0}
+.ft .quote{color:#fff}
+.ft .mail{border-bottom-color:#fff}
+.fg{border-top-color:rgba(255,255,255,.15)}
+.fg b,.fb{color:#fff}
+.fsoc a{border-color:rgba(255,255,255,.3)}
+
+@media(max-width:860px){.stmt.pin2 p+p{margin-top:5vh}}
+
+/* resplandor azul detrás del vídeo de Inicio y la foto de Sobre mí */
+.vidcard,.ah .pic{box-shadow:0 0 120px 18px rgba(6,22,255,.5),0 40px 120px rgba(6,22,255,.4)}
+@media(max-width:860px){.vidcard,.ah .pic{box-shadow:0 0 70px 8px rgba(6,22,255,.5),0 20px 60px rgba(6,22,255,.4)}}
+
+/* ===== Jerarquía de texto (Portfolio y Sobre mí; Inicio no se toca) =====
+   Todo el texto es blanco: la jerarquía sale del tamaño, el peso y el azul de las etiquetas. */
+body:not([data-page="index"]){--lbl:#5563ff}
+body:not([data-page="index"]) .eyebrow,
+body:not([data-page="index"]) .cert small,
+body:not([data-page="index"]) .bc h3,
+body:not([data-page="index"]) .ah h2,
+body:not([data-page="index"]) .tl .dt,
+body:not([data-page="index"]) .tl .co,
+body:not([data-page="index"]) .bc .j .d,
+body:not([data-page="index"]) .lt span,
+body:not([data-page="index"]) .stats span,
+body:not([data-page="index"]) .fg b{color:var(--lbl)}
+body:not([data-page="index"]) .eyebrow,
+body:not([data-page="index"]) .cert small,
+body:not([data-page="index"]) .bc h3,
+body:not([data-page="index"]) .tl .dt,
+body:not([data-page="index"]) .tl .co,
+body:not([data-page="index"]) .bc .j .d,
+body:not([data-page="index"]) .lt span,
+body:not([data-page="index"]) .stats span,
+body:not([data-page="index"]) .fg b{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem}
+body:not([data-page="index"]) .eyebrow{font-size:.85rem}
+body:not([data-page="index"]) .tl .dt small{color:#fff;font-weight:500;letter-spacing:.04em}
+body:not([data-page="index"]) .ah h2{font-size:clamp(1.3rem,2.2vw,1.9rem);font-weight:800;letter-spacing:-.02em}
+
+/* títulos fuertes */
+body:not([data-page="index"]) .pc h3,
+body:not([data-page="index"]) .tl h4,
+body:not([data-page="index"]) .cert h4,
+body:not([data-page="index"]) .bc .j h4,
+body:not([data-page="index"]) .lt b{font-weight:800;letter-spacing:-.02em}
+body:not([data-page="index"]) .tl h4,body:not([data-page="index"]) .cert h4{font-size:1.5rem}
+body:not([data-page="index"]) .bc .j h4{font-size:1.2rem}
+body:not([data-page="index"]) .lt b{font-size:1.15rem}
+body:not([data-page="index"]) .stats b{font-weight:900}
+
+/* texto de apoyo: más pequeño y normal */
+body:not([data-page="index"]) .pc p,
+body:not([data-page="index"]) .tl p,
+body:not([data-page="index"]) .cert p,
+body:not([data-page="index"]) .bc .j p,
+body:not([data-page="index"]) .bc li,
+body:not([data-page="index"]) .lvr small,
+body:not([data-page="index"]) .fb{font-weight:400;font-size:.95rem;line-height:1.5}
+body:not([data-page="index"]) .ph p,
+body:not([data-page="index"]) .ft .quote{font-size:clamp(1.1rem,1.6vw,1.4rem);font-weight:500;line-height:1.45}
+body:not([data-page="index"]) .ah p{font-size:1.1rem;line-height:1.55}
+body:not([data-page="index"]) .ah .hi{font-size:1.4rem;font-weight:800;letter-spacing:-.01em}
+
+/* ===== Inicio: hero que cabe entero en pantalla + etiqueta azul ===== */
+body[data-page="index"] .hero .eyebrow{color:#5563ff;font-weight:700}
+@media(min-width:861px){
+  .hero{min-height:100vh;min-height:100svh;padding:100px 4% 60px}
+  .hero .h-xl{font-size:clamp(2.6rem,min(7.2vw,11.5svh),7rem)}
+  .hero h1{margin:14px 0}
+  .hero p.mot{margin:18px 0 26px}
+  .hero .vidcard{justify-self:center;width:auto;max-width:100%;height:calc(100svh - 170px);max-height:640px;aspect-ratio:3/4}
+  .hero .vidcard video{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;display:block}
+}
+
+/* ===== frases fijadas: línea-onda animada (canvas) que va debajo del texto, nunca encima ===== */
+.stmt.pin2 .wave{display:block;flex:none;width:100%;height:64px;margin:4.5vh 0;pointer-events:none}
+.stmt.pin2 p+p{margin-top:0}
+.stmt.pin2 p{font-size:clamp(1.35rem,min(4.6vw,7.2svh),4rem)}
+
+/* ===== Inicio: etiqueta azul ===== */
+body[data-page="index"] .aiw .eyebrow{color:#5563ff;font-weight:700}
+
+/* ===== Carruseles: nunca se paran con el ratón y van más rápido ===== */
+.rail:hover .tr{animation-play-state:running}
+.rail .tr{animation-duration:34s}
+.rail.rev .tr{animation-duration:42s}
+/* carrusel de vídeos de IA: un clic lo para, otro lo reanuda */
+.rail.vid{position:relative;cursor:pointer}
+.rail.vid.paused .tr{animation-play-state:paused}
+.rail.vid.paused:after{content:"Pausado · toca para seguir";position:absolute;left:4%;top:12px;z-index:3;pointer-events:none;background:#fff;color:#000;font:700 12px 'Helvetica Neue',Helvetica,Arial,sans-serif;padding:7px 14px;border-radius:30px;text-shadow:none}
+
+/* ===== Móvil: menú inferior con degradado neón azul ===== */
+@keyframes pillglow{
+  0%,100%{box-shadow:0 0 13px rgba(6,22,255,.4),0 0 34px rgba(6,22,255,.2),inset 0 0 10px rgba(6,22,255,.16)}
+  50%{box-shadow:0 0 18px rgba(6,22,255,.6),0 0 46px rgba(6,22,255,.32),inset 0 0 13px rgba(6,22,255,.24)}}
+@media(max-width:860px){
+  .pill{border-color:rgba(85,99,255,.5);background:linear-gradient(180deg,rgba(6,22,255,.24),rgba(10,10,30,.72));animation:pillglow 3.2s ease-in-out infinite}
+  .pg{padding-top:30px}
+}
+@media(prefers-reduced-motion:reduce){.pill{animation:none}}
+
+/* móvil: "Así ilustro" sin imanes ni final abrupto; usa las copias para un bucle infinito */
+@media(max-width:860px){
+  .rail.man{scroll-snap-type:none;overscroll-behavior-x:contain}
+  .rail.man .it{scroll-snap-align:none}
+  .rail.man .it[data-c]{display:block}
+}
+
+/* ===== Proyectos: el botón "Ver más" siempre visible abajo a la derecha ===== */
+.pc .tag{transform:none;text-shadow:none}
+/* móvil: tarjetas un poco más pequeñas para que se vean enteras en pantalla */
+@media(max-width:860px){
+  .pg .pc{flex:0 0 78%}
+  .pg .pc .im{aspect-ratio:1/1}
+  .pc .tag{right:12px;bottom:12px;padding:7px 15px;font-size:.78rem}
+}
+
+/* ===== Inicio: apartado de la novela "Disociado" (compacto) ===== */
+.book{padding:9vh 0}
+.book-g{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,72px);align-items:center;max-width:900px}
+.book .cv{display:block;width:clamp(120px,19vw,230px);border-radius:6px;box-shadow:0 0 70px 6px rgba(6,22,255,.45),0 30px 80px rgba(6,22,255,.3);perspective:900px}
+.book .cv img{display:block;width:100%;height:auto;border-radius:6px;animation:dsc 5.5s steps(1,end) infinite;transition:transform .25s}
+.book .cv:hover img{animation-play-state:paused;filter:drop-shadow(-4px 0 0 rgba(255,40,80,.6)) drop-shadow(4px 0 0 rgba(40,160,255,.6))}
+@keyframes dsc{                                   /* disociación: breves saltos de color y posición, como una señal que se rompe */
+  0%,84%,100%{filter:none;translate:0 0}
+  86%{filter:drop-shadow(-6px 0 0 rgba(255,40,80,.75)) drop-shadow(6px 0 0 rgba(40,160,255,.75));translate:-4px 0}
+  88%{filter:drop-shadow(5px 0 0 rgba(255,40,80,.75)) drop-shadow(-5px 0 0 rgba(40,160,255,.75));translate:5px 1px}
+  90%{filter:drop-shadow(-3px 0 0 rgba(255,40,80,.6)) drop-shadow(3px 0 0 rgba(40,160,255,.6));translate:-2px -1px}
+  92%{filter:none;translate:0 0}}
+.book .h-lg{font-size:clamp(2rem,4.4vw,3.6rem);margin:14px 0 10px}
+.book .bt p{max-width:480px}
+.book .bt .btn{margin-top:22px;display:inline-block}
+@media(max-width:560px){.book-g{gap:18px}.book .h-lg{font-size:1.7rem}.book .bq{font-size:1.1rem}.book .bt p{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){.book .cv img{animation:none}}
+
+/* etiqueta azul arriba a la izquierda + frase azul con glitch futurista */
+.book .eyebrow{color:#5563ff;font-weight:700}
+.book .bq{position:relative;display:inline-block;margin-bottom:14px;color:#5563ff;font-size:clamp(1.05rem,2vw,1.55rem);font-weight:800;letter-spacing:.05em;text-transform:uppercase;line-height:1.2;
+  text-shadow:0 0 14px rgba(85,99,255,.85),0 0 32px rgba(6,22,255,.6);animation:gl0 4.2s steps(1,end) infinite}
+.book .bq:before,.book .bq:after{content:attr(data-t);position:absolute;inset:0;pointer-events:none;text-shadow:none;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.35) 2px 3px);-webkit-background-clip:text;background-clip:text}
+.book .bq:before{color:#00e5ff;clip-path:inset(0 0 55% 0);animation:gl1 3.1s steps(1,end) infinite}
+.book .bq:after{color:#ff2d7a;clip-path:inset(55% 0 0 0);animation:gl2 2.6s steps(1,end) infinite}
+@keyframes gl0{0%,90%,100%{translate:0 0;skew:0deg;opacity:1}91%{translate:3px 0;opacity:.85}93%{translate:-3px 1px;opacity:1}95%{translate:0 0}}
+@keyframes gl1{0%{clip-path:inset(0 0 70% 0);translate:-3px 0}12%{clip-path:inset(30% 0 40% 0);translate:3px 0}24%{clip-path:inset(60% 0 10% 0);translate:-2px 0}36%{clip-path:inset(10% 0 75% 0);translate:4px 0}48%,100%{clip-path:inset(0 0 100% 0);translate:0 0}}
+@keyframes gl2{0%{clip-path:inset(65% 0 0 0);translate:3px 0}15%{clip-path:inset(20% 0 55% 0);translate:-4px 0}30%{clip-path:inset(50% 0 25% 0);translate:2px 0}45%{clip-path:inset(80% 0 0 0);translate:-3px 0}58%,100%{clip-path:inset(100% 0 0 0);translate:0 0}}
+@media(prefers-reduced-motion:reduce){.book .bq,.book .bq:before,.book .bq:after{animation:none}.book .bq:before,.book .bq:after{display:none}}
+
+/* solo móvil: "Fuera del diseño · Novela" arriba y a la izquierda, portada y texto debajo */
+@media(max-width:560px){
+  .book .bt{display:contents}
+  .book-g{column-gap:18px;row-gap:0;align-items:center}
+  .book .eyebrow{grid-column:1/-1;grid-row:1;justify-self:start;text-align:left;margin-bottom:16px}
+  .book .cv{grid-column:1;grid-row:2/span 4}
+  .book .bt>*:not(.eyebrow){grid-column:2}
+  .book .bt .btn{justify-self:start}
+  .book .bq{font-size:1.05rem}
+}
+
+/* ===== Inicio, escritorio: "¿Qué puedo hacer?" cabe entero en pantalla (título + tarjetas) ===== */
+@media(min-width:861px){
+  .svc{padding:9vh 0 10vh}
+  .svc-head{margin-bottom:4vh}
+  .svc .h-lg{font-size:clamp(2.2rem,4.6vw,4.2rem)}
+  .acc{height:clamp(440px,66vh,610px)}
+  .pn h3{font-size:1.45rem}
+  .svc .cta{margin-top:5vh}
+}
+
+/* pie: títulos de columnas (Contacto, Navegación, Legal) en azul */
+.ft .fg b{color:#5563ff;font-weight:800}
